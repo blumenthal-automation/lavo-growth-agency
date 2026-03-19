@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lavo | Business Automation & Growth Agency</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Variables */
+        :root {
+            --primary-blue-start: #0B74C4;
+            --primary-blue-end: #2A9CF3;
+            --accent-orange-start: #DE6800;
+            --accent-orange-end: #FF9437;
+            --glass-bg: rgba(255, 255, 255, 0.08);
+            --dark-bg: #0A0E27;
+            --text-primary: #F0F4F8;
+            --text-secondary: #A9B4D2;
+            --border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: -20%;
+            left: -20%;
+            width: 60vw;
+            height: 60vw;
+            background: radial-gradient(circle, rgba(11, 116, 196, 0.15), transparent 70%);
+            filter: blur(100px);
+            z-index: -1;
+            animation: move-glow 15s infinite alternate ease-in-out;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            bottom: -20%;
+            right: -20%;
+            width: 50vw;
+            height: 50vw;
+            background: radial-gradient(circle, rgba(222, 104, 0, 0.1), transparent 70%);
+            filter: blur(100px);
+            z-index: -1;
+            animation: move-glow-2 20s infinite alternate ease-in-out;
+        }
+
+        @keyframes move-glow {
+            from { transform: translate(0, 0); }
+            to { transform: translate(100px, 50px); }
+        }
+        @keyframes move-glow-2 {
+            from { transform: translate(0, 0); }
+            to { transform: translate(-80px, -60px); }
+        }
+
+        /* Typography */
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 700;
+            line-height: 1.2;
+            color: var(--text-primary);
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            letter-spacing: -0.04em;
+        }
+
+        h2 {
+            font-size: clamp(2rem, 4vw, 2.75rem);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        a {
+            color: var(--primary-blue-end);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: var(--primary-blue-start);
+        }
+
+        /* Layout */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 100px 0;
+        }
+        
+        .section-header {
+            max-width: 700px;
+            margin: 0 auto 60px auto;
+            text-align: center;
+        }
+
+        .section-header p {
+            font-size: 1.125rem;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, var(--accent-orange-start), var(--accent-orange-end));
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 148, 55, 0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 20px rgba(255, 148, 55, 0.3);
+        }
+        
+        .btn-secondary {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+        
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+
+        /* Gradients & Effects */
+        .gradient-text-blue {
+            background: linear-gradient(90deg, var(--primary-blue-start), var(--primary-blue-end));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 32px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Header */
+        .header {
+            padding: 24px 0;
+            position: absolute;
+            width: 100%;
+            z-index: 10;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+
+        /* Hero Section */
+        #hero {
+            text-align: center;
+            padding: 200px 0 150px 0;
+            position: relative;
+        }
+
+        #hero .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        #hero h1 {
+            max-width: 900px;
+            margin: 0 auto 24px auto;
+        }
+
+        #hero .subheading {
+            max-width: 700px;
+            margin: 0 auto 40px auto;
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+        }
+        
+        /* Stats Section */
+        #stats {
+            padding-top: 0;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+        }
+        .stat-item {
+            text-align: center;
+        }
+        .stat-item .number {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--accent-orange-start), var(--accent-orange-end));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+        }
+        .stat-item .label {
+            font-size: 1rem;
+            color: var(--text-secondary);
+        }
+        
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        .service-card {
+            text-align: left;
+        }
+        .service-card .icon {
+            margin-bottom: 24px;
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--primary-blue-start), var(--primary-blue-end));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .service-card h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+        
+        /* Process Section */
+        .process-timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .process-timeline::after {
+            content: '';
+            position: absolute;
+            width: 2px;
+            background: var(--border-color);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -1px;
+        }
+        .process-step {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+        }
+        .process-step::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            right: -10px;
+            background-color: var(--dark-bg);
+            border: 3px solid var(--primary-blue-end);
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+        .process-step.left {
+            left: 0;
+            text-align: right;
+        }
+        .process-step.right {
+            left: 50%;
+            text-align: left;
+        }
+        .process-step.right::after {
+            left: -10px;
+        }
+        .process-step-content {
+            padding: 20px 30px;
+            position: relative;
+        }
+        .process-step-content h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.25rem;
+        }
+        .step-number {
+            color: var(--primary-blue-end);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Results Section */
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+        .result-card {
+            display: flex;
+            flex-direction: column;
+        }
+        .result-card h3 {
+            font-size: 1.3rem;
+        }
+        .result-metric {
+            margin-top: auto;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+        .result-metric .value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            line-height: 1;
+            color: var(--text-primary);
+        }
+        .result-metric .label {
+            color: var(--text-secondary);
+        }
+        
+        /* Testimonials Section */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .testimonial-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .testimonial-card blockquote {
+            font-size: 1.1rem;
+            font-style: italic;
+            border-left: 3px solid var(--primary-blue-end);
+            padding-left: 20px;
+            margin-bottom: 20px;
+            color: var(--text-secondary);
+        }
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+        .testimonial-author .name {
+            font-weight: 600;
+        }
+        .testimonial-author .title {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        
+        /* FAQ Section */
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .faq-item {
+            border-bottom: 1px solid var(--border-color);
+        }
+        .faq-item summary {
+            padding: 20px 0;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .faq-item summary::-webkit-details-marker {
+            display: none;
+        }
+        .faq-item summary::after {
+            content: '+';
+            font-size: 1.5rem;
+            color: var(--primary-blue-end);
+            transition: transform 0.3s ease;
+        }
+        .faq-item[open] summary::after {
+            transform: rotate(45deg);
+        }
+        .faq-answer {
+            padding-bottom: 20px;
+            max-width: 95%;
+        }
+
+        /* CTA Section */
+        #cta {
+            text-align: center;
+            background: linear-gradient(rgba(10, 14, 39, 0.8), rgba(10, 14, 39, 0.8)), url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNDQwIDMyMCI+PHBhdGggZmlsbD0iIzBiNzRjNCIgZmlsbC1vcGFjaXR5PSIwLjEiIGQ9Ik0wLDEyOEwxMjAsMTQ5LjNDMjQwLDE3MSw0ODAsMjEzLDcyMCwyMTMuM0M5NjAsMjEzLDExNDAsMTcxLDEyNjAsMTQ5LjNMMzgwLDEyOCwxNDQwLDEyOFYwSDEzODBMMTI2MFYwSDExNDBWMDBIOTYwVjBINzIwVjBINDAwVjBIMjQwVjBIMTIwVjBIMFYwWiI+PC9wYXRoPjwvc3ZnPg==') no-repeat center center/cover;
+            border-radius: 20px;
+            margin: 0 20px;
+        }
+        #cta .cta-content {
+            padding: 80px 40px;
+        }
+        #cta h2 {
+            margin-bottom: 1rem;
+        }
+        #cta p {
+            max-width: 600px;
+            margin: 0 auto 30px auto;
+        }
+        
+        /* Footer */
+        footer {
+            padding: 60px 0;
+            text-align: center;
+            color: var(--text-secondary);
+        }
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+        
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.2rem; }
+            h2 { font-size: 1.8rem; }
+            section { padding: 80px 0; }
+            
+            .process-timeline::after {
+                left: 10px;
+            }
+            .process-step {
+                width: 100%;
+                padding-left: 50px;
+                padding-right: 10px;
+                text-align: left !important;
+            }
+            .process-step.left, .process-step.right {
+                left: 0;
+            }
+            .process-step::after {
+                left: 1px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <a href="#" class="logo">LAVO</a>
+                <a href="#cta" class="btn btn-secondary">Get Free Growth Plan</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero">
+            <div class="container fade-in">
+                <h1>Stop Guessing. Start <span class="gradient-text-blue">Growing</span>.</h1>
+                <p class="subheading">Lavo is your dedicated growth engine. We combine data-driven strategy with powerful automation to build predictable revenue streams and scale your business on autopilot.</p>
+                <a href="#cta" class="btn btn-primary">Book Your Free Strategy Call</a>
+            </div>
+        </section>
+
+        <!-- Trust/Stats Section -->
+        <section id="stats" class="fade-in">
+            <div class="container">
+                <div class="stats-grid glass-card">
+                    <div class="stat-item">
+                        <div class="number">3.2x</div>
+                        <div class="label">Average Lead Growth</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="number">150%</div>
+                        <div class="label">Average Client ROI</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="number">50%</div>
+                        <div class="label">Reduction in CPL</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="number">24/7</div>
+                        <div class="label">Automated Operations</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services">
+            <div class="container">
+                <div class="section-header fade-in">
+                    <h2>Your Full-Stack Growth Partner</h2>
+                    <p>We don't just offer services; we build integrated growth systems tailored to your unique business goals.</p>
+                </div>
+                <div class="services-grid">
+                    <div class="service-card glass-card fade-in" style="transition-delay: 100ms;">
+                        <div class="icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12c-2-2.67-4-4-6-4a4 4 0 1 0 0 8c2 0 4-1.33 6-4Zm0 0c2 2.67 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1.33-6 4Z"/><path d="M12 12v-2a4 4 0 0 0-4-4H4a4 4 0 0 0 0 8h2c2 0 4-1.33 6-4Z"/><path d="M12 12v2a4 4 0 0 1 4 4h2a4 4 0 0 1 0-8h-2c-2 0-4 1.33-6 4Z"/></svg>
+                        </div>
+                        <h3>Business Automation</h3>
+                        <p>Streamline your operations, eliminate repetitive tasks, and free up your team to focus on high-impact activities. From lead nurturing to client onboarding, we automate it all.</p>
+                    </div>
+                    <div class="service-card glass-card fade-in" style="transition-delay: 200ms;">
+                        <div class="icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" x2="12" y1="20" y2="10"/><path d="M18 10h-2.5a2.5 2.5 0 0 0-5 0H8"/><path d="M16 4h-2a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Z"/><path d="M8 4H6a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Z"/></svg>
+                        </div>
+                        <h3>Organic Lead Generation (SEO)</h3>
+                        <p>Dominate search engine rankings and attract high-intent customers actively looking for your solution. We build a sustainable traffic engine that grows over time.</p>
+                    </div>
+                    <div class="service-card glass-card fade-in" style="transition-delay: 300ms;">
+                        <div class="icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                        </div>
+                        <h3>Inorganic Traffic (Paid Ads)</h3>
+                        <p>Generate immediate, targeted traffic and leads with data-driven paid advertising campaigns. We manage your budget for maximum ROI across Google, Meta, and LinkedIn.</p>
+                    </div>
+                    <div class="service-card glass-card fade-in" style="transition-delay: 400ms;">
+                        <div class="icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+                        </div>
+                        <h3>Conversion Rate Optimization</h3>
+                        <p>Turn more of your website visitors into paying customers. Through A/B testing and user experience analysis, we optimize every touchpoint for maximum conversions.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Process Section -->
+        <section id="process">
+            <div class="container">
+                <div class="section-header fade-in">
+                    <h2>Our Proven Growth Methodology</h2>
+                    <p>We follow a battle-tested, 4-step process to ensure we deliver measurable results, every time.</p>
+                </div>
+                <div class="process-timeline">
+                    <div class="process-step left fade-in">
+                        <div class="process-step-content glass-card">
+                            <div class="step-number">Step 1</div>
+                            <h3>Discovery & Audit</h3>
+                            <p>We dive deep into your business, market, and data to identify the biggest opportunities for growth.</p>
+                        </div>
+                    </div>
+                    <div class="process-step right fade-in">
+                        <div class="process-step-content glass-card">
+                            <div class="step-number">Step 2</div>
+                            <h3>Growth Strategy</h3>
+                            <p>We craft a custom, data-backed roadmap outlining the exact strategies and tactics to achieve your goals.</p>
+                        </div>
+                    </div>
+                    <div class="process-step left fade-in">
+                        <div class="process-step-content glass-card">
+                            <div class="step-number">Step 3</div>
+                            <h3>Implementation & Launch</h3>
+                            <p>Our expert team executes the plan with precision, launching campaigns and building automation systems.</p>
+                        </div>
+                    </div>
+                    <div class="process-step right fade-in">
+                        <div class="process-step-content glass-card">
+                            <div class="step-number">Step 4</div>
+                            <h3>Optimize & Scale</h3>
+                            <p>We continuously analyze performance, optimize for better results, and scale what's working to accelerate your growth.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section id="results">
+            <div class="container">
+                <div class="section-header fade-in">
+                    <h2>Results That Speak for Themselves</h2>
+                    <p>We're obsessed with delivering tangible ROI for our clients. Here's a glimpse of what we've achieved.</p>
+                </div>
+                <div class="results-grid">
+                    <div class="result-card glass-card fade-in" style="transition-delay: 100ms;">
+                        <h3>Fintech SaaS Co.</h3>
+                        <p>Challenge: High cost-per-demo and inconsistent lead flow from paid channels.</p>
+                        <p>Solution: Implemented an automated lead nurturing sequence and optimized ad campaigns for high-intent keywords.</p>
+                        <div class="result-metric">
+                            <div class="value gradient-text-blue">+210%</div>
+                            <div class="label">Increase in Qualified Demos</div>
+                        </div>
+                    </div>
+                    <div class="result-card glass-card fade-in" style="transition-delay: 200ms;">
+                        <h3>E-commerce Brand</h3>
+                        <p>Challenge: Stagnant organic traffic and low conversion rates on product pages.</p>
+                        <p>Solution: Executed a comprehensive SEO strategy combined with A/B testing on the checkout flow.</p>
+                        <div class="result-metric">
+                            <div class="value gradient-text-blue">4.5x</div>
+                            <div class="label">Return on Ad Spend (ROAS)</div>
+                        </div>
+                    </div>
+                    <div class="result-card glass-card fade-in" style="transition-delay: 300ms;">
+                        <h3>B2B Service Agency</h3>
+                        <p>Challenge: Manual, time-consuming client onboarding process that limited scalability.</p>
+                        <p>Solution: Built a fully automated client intake and project setup system using no-code tools.</p>
+                        <div class="result-metric">
+                            <div class="value gradient-text-blue">-40 hrs/mo</div>
+                            <div class="label">In Manual Admin Work</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section id="testimonials">
+            <div class="container">
+                <div class="section-header fade-in">
+                    <h2>What Our Clients Say</h2>
+                    <p>Don't just take our word for it. Hear from business owners we've helped transform.</p>
+                </div>
+                <div class="testimonials-grid">
+                    <div class="testimonial-card glass-card fade-in" style="transition-delay: 100ms;">
+                        <blockquote>"Working with Lavo was a game-changer. We were struggling with inconsistent lead flow, and they built a predictable growth engine for us. Our revenue has doubled in just six months."</blockquote>
+                        <div class="testimonial-author">
+                            <div>
+                                <div class="name">Sarah Johnson</div>
+                                <div class="title">CEO, InnovateTech</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card glass-card fade-in" style="transition-delay: 200ms;">
+                        <blockquote>"The automation work they did saved us at least 20 hours a week. It's not just the time saved, but the peace of mind knowing our operations are running smoothly 24/7. Highly recommend."</blockquote>
+                        <div class="testimonial-author">
+                            <div>
+                                <div class="name">Michael Chen</div>
+                                <div class="title">Founder, MarketPro</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq">
+            <div class="container">
+                <div class="section-header fade-in">
+                    <h2>Frequently Asked Questions</h2>
+                </div>
+                <div class="faq-container fade-in">
+                    <details class="faq-item">
+                        <summary>How long does it take to see results?</summary>
+                        <div class="faq-answer">
+                            <p>Results vary depending on the strategy. Paid advertising can generate leads within days, while SEO is a long-term investment that typically shows significant results in 3-6 months. We focus on securing quick wins while building a sustainable growth foundation.</p>
+                        </div>
+                    </details>
+                    <details class="faq-item">
+                        <summary>What kind of businesses do you work with?</summary>
+                        <div class="faq-answer">
+                            <p>We specialize in working with B2B SaaS, e-commerce, and service-based businesses that are ready to scale. Our ideal partner is a company that values data-driven decisions and is looking for a long-term growth partner, not just a service provider.</p>
+                        </div>
+                    </details>
+                    <details class="faq-item">
+                        <summary>What does your pricing look like?</summary>
+                        <div class="faq-answer">
+                            <p>Our pricing is tailored to the specific needs and goals of each client. We typically work on a monthly retainer model which includes strategy, implementation, and ongoing optimization. We provide a detailed proposal after our initial discovery call.</p>
+                        </div>
+                    </details>
+                    <details class="faq-item">
+                        <summary>How involved will I need to be?</summary>
+                        <div class="faq-answer">
+                            <p>We believe in a collaborative partnership. We'll need your input during the initial strategy phase and for regular check-ins. However, our goal is to handle the heavy lifting of execution and management, allowing you to focus on running your business.</p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section id="cta-wrapper">
+            <div class="container">
+                <div id="cta" class="fade-in">
+                    <div class="cta-content">
+                        <h2>Ready to Build Your Growth Engine?</h2>
+                        <p>Let's talk about your goals. Book a free, no-obligation strategy call with our experts to get a custom growth plan for your business.</p>
+                        <a href="#" class="btn btn-primary">Claim Your Free Growth Plan</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-logo">LAVO</div>
+            <p>&copy; 2024 Lavo Growth Agency. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const fadeInElements = document.querySelectorAll('.fade-in');
+
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            fadeInElements.forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+
+</body>
+</html>

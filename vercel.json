@@ -1,0 +1,6 @@
+{
+  "name": "lavo-growth-agency",
+  "public": true,
+  "buildCommand": "echo 'Static website'",
+  "outputDirectory": "."
+}
